@@ -1,0 +1,46 @@
+@model ESOP.Models.Staff
+
+@{
+    ViewData["Title"] = "Staff Member Profile";
+}
+
+<div class="container py-3">
+    <h2 class="mb-4">Staff Member Profile</h2>
+
+    <div class="card shadow-sm border">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">@Model.FirstName @Model.LastName</h4>
+            <span class="badge bg-light text-dark">@(Model.IsActive ? "Active Staff" : "Inactive")</span>
+        </div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Staff ID</dt>
+                <dd class="col-sm-9">@Model.Id</dd>
+
+                <dt class="col-sm-3">First Name</dt>
+                <dd class="col-sm-9">@Model.FirstName</dd>
+
+                <dt class="col-sm-3">Last Name</dt>
+                <dd class="col-sm-9">@Model.LastName</dd>
+
+                <dt class="col-sm-3">Email Address</dt>
+                <dd class="col-sm-9"><a href="mailto:@Model.Email">@Model.Email</a></dd>
+
+                <dt class="col-sm-3">Department</dt>
+                <dd class="col-sm-9">@Model.Department</dd>
+
+                <dt class="col-sm-3">Role / Position</dt>
+                <dd class="col-sm-9">@Model.Role</dd>
+
+                <dt class="col-sm-3">Phone Number</dt>
+                <dd class="col-sm-9">@Model.PhoneNumber</dd>
+
+                <dt class="col-sm-3">Date Joined</dt>
+                <dd class="col-sm-9">@Model.DateJoined.ToString("yyyy-MM-dd")</dd>
+            </dl>
+        </div>
+        <div class="card-footer">
+            <a asp-action="Index" class="btn btn-secondary">Back to Staff Directory</a>
+        </div>
+    </div>
+</div>

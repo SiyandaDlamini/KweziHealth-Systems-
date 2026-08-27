@@ -1,0 +1,54 @@
+@model ESOP.Models.SystemAdmin
+
+@{
+    ViewData["Title"] = "Administrator Login";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-header bg-primary text-white text-center py-4">
+                <h3 class="fw-bold mb-0">KweziHealth ESOP</h3>
+                <small class="text-white-50">Enterprise Staff Operations Platform</small>
+            </div>
+            <div class="card-body p-4">
+                <h5 class="card-title text-center mb-4 text-secondary">Administrator Access Login</h5>
+
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <strong>Authentication Error:</strong> @ViewBag.ErrorMessage
+                    </div>
+                }
+
+                <form asp-controller="Access" asp-action="Login" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Username" class="form-label fw-semibold"></label>
+                        <input asp-for="Username" class="form-control form-control-lg" placeholder="Enter administrator username" autofocus />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Password" class="form-label fw-semibold"></label>
+                        <input asp-for="Password" class="form-control form-control-lg" placeholder="Enter administrator password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold">Sign In</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer bg-light text-center py-3">
+                <small class="text-muted">Administrator Demo Credentials: <code>admin</code> / <code>admin123</code></small>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
